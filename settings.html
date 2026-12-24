@@ -1,0 +1,114 @@
+<div id="chronicle-settings" class="chronicle-settings">
+    <div class="chronicle-settings__header">
+        <div class="chronicle-settings__title">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>时序册 · 活动日历</span>
+        </div>
+        <span class="chronicle-settings__version">v1.1.0</span>
+    </div>
+    <p class="chronicle-hint">
+        按人物行动合理流逝时间；只有明确说“几天后 / 一个月后 / 半年后 / 到某日”才跳过天数。不会每发一条消息就加一天。
+    </p>
+    <p class="chronicle-hint chronicle-hint--small">
+        <strong>每个单人角色卡有自己的时钟</strong>：和 A 卡聊过的日期不会影响 B 卡；同一张卡的不同聊天共享这张卡的时钟。群聊始终按单个聊天独立保存。
+    </p>
+
+    <div class="chronicle-settings__section">
+        <div class="chronicle-settings__section-title">新角色卡 / 新聊天默认起点</div>
+        <div class="chronicle-field-row">
+            <label for="chronicle-default-date">起始日期</label>
+            <input id="chronicle-default-date" class="text_pole" type="date" min="0001-01-01" max="9999-12-31">
+        </div>
+        <div class="chronicle-field-row">
+            <label for="chronicle-default-time">起始时刻</label>
+            <input id="chronicle-default-time" class="text_pole" type="time">
+        </div>
+        <p class="chronicle-hint chronicle-hint--small">只影响还没使用时序册的角色卡或聊天。已有角色卡的时钟互不影响，可在下方分别重设。</p>
+    </div>
+
+    <div class="chronicle-settings__section">
+        <div class="chronicle-settings__section-title">当前角色卡时钟</div>
+        <div id="chronicle-current-summary" class="chronicle-current-summary">尚未打开聊天</div>
+        <div class="chronicle-field-row">
+            <label for="chronicle-current-date">日期</label>
+            <input id="chronicle-current-date" class="text_pole" type="date" min="0001-01-01" max="9999-12-31">
+        </div>
+        <div class="chronicle-field-row">
+            <label for="chronicle-current-time">时刻</label>
+            <input id="chronicle-current-time" class="text_pole" type="time">
+        </div>
+        <div class="chronicle-button-row">
+            <button id="chronicle-apply-datetime" class="menu_button" type="button"><i class="fa-solid fa-clock"></i> 设为该时刻</button>
+            <button id="chronicle-reset-chat" class="menu_button" type="button"><i class="fa-solid fa-rotate"></i> 重设为第 1 天</button>
+        </div>
+        <p class="chronicle-hint chronicle-hint--small">“设为该时刻”可校正或回拨到起始日之后的任意时刻；“重设为第 1 天”会清空当前角色卡（包括这张卡的其它聊天）的推进记录。群聊时只作用于当前聊天。</p>
+    </div>
+
+    <div class="chronicle-settings__section">
+        <div class="chronicle-settings__section-title">自动推进</div>
+        <label class="checkbox_label chronicle-check" for="chronicle-auto-user">
+            <input id="chronicle-auto-user" type="checkbox">
+            <span>读取<strong>我的消息</strong>里的时间线索</span>
+        </label>
+        <label class="checkbox_label chronicle-check" for="chronicle-auto-assistant">
+            <input id="chronicle-auto-assistant" type="checkbox">
+            <span>同时读取 <strong>AI 回复</strong>旁的叙事时间描写</span>
+        </label>
+        <p class="chronicle-hint chronicle-hint--small">
+            默认识别示例：“午饭后，过了一会”“我们聊了两个小时”“洗了个澡”“明天早上”“一个月后”“到春节”。
+            计划（“我打算……”）、假设、疑问、习惯与回忆不会自动推进。默认只读你的输入；打开 AI 选项后，swipe / 重新生成会先撤销旧回复带来的时间变化再重新计算。
+        </p>
+    </div>
+
+    <div class="chronicle-settings__section">
+        <div class="chronicle-settings__section-title">提示词与世界书</div>
+        <label class="chronicle-textarea-label" for="chronicle-prompt-mode">当前时刻与时间规则怎么给 AI</label>
+        <select id="chronicle-prompt-mode" class="text_pole">
+            <option value="worldbook">世界书《时序册》优先（推荐，自动附加到角色卡）</option>
+            <option value="builtin">仅内置提示词</option>
+            <option value="both">世界书 + 内置提示词（双重强调）</option>
+            <option value="none">都不注入（只有悬浮窗计时）</option>
+        </select>
+        <label class="checkbox_label chronicle-check" for="chronicle-auto-bind-worldbook">
+            <input id="chronicle-auto-bind-worldbook" type="checkbox">
+            <span>自动把《时序册》作为<strong>附加世界书</strong>绑定到当前角色卡</span>
+        </label>
+        <div id="chronicle-worldbook-status" class="chronicle-current-summary">正在检查世界书……</div>
+        <p class="chronicle-hint chronicle-hint--small">
+            扩展负责计时与自动推进；《时序册》世界书负责把当前这张角色卡的日期、农历、节日写进角色扮演上下文。
+            世界书模式会自动把《时序册》追加为当前角色卡的附加世界书，<strong>不会覆盖原来的主世界书</strong>；同一张卡的各聊天共用它。
+            若世界书不可用，会自动退回内置提示词，不会让 AI 失去日期。
+        </p>
+    </div>
+
+    <div class="chronicle-settings__section">
+        <div class="chronicle-settings__section-title">节日与显示</div>
+        <label class="checkbox_label chronicle-check" for="chronicle-show-hud">
+            <input id="chronicle-show-hud" type="checkbox">
+            <span>显示悬浮日历</span>
+        </label>
+        <label class="checkbox_label chronicle-check" for="chronicle-show-lunar">
+            <input id="chronicle-show-lunar" type="checkbox">
+            <span>显示农历（1900–2100）</span>
+        </label>
+        <label class="checkbox_label chronicle-check" for="chronicle-festival-solar">
+            <input id="chronicle-festival-solar" type="checkbox">
+            <span>公历节日（元旦、国庆、圣诞……）</span>
+        </label>
+        <label class="checkbox_label chronicle-check" for="chronicle-festival-lunar">
+            <input id="chronicle-festival-lunar" type="checkbox">
+            <span>农历节日（春节、中秋、除夕……）</span>
+        </label>
+        <label class="chronicle-textarea-label" for="chronicle-custom-festivals">自定义节日（每行一个）</label>
+        <textarea id="chronicle-custom-festivals" class="text_pole" rows="3" spellcheck="false"
+            placeholder="06-18 建城纪念日&#10;农历09-09 登高节"></textarea>
+        <div id="chronicle-custom-errors" class="chronicle-warning"></div>
+        <p class="chronicle-hint chronicle-hint--small">格式：<code>MM-DD 节日名</code> 或 <code>农历MM-DD 节日名</code>，例如 <code>12-31 年终庆典</code>。</p>
+        <div class="chronicle-button-row chronicle-button-row--end">
+            <button id="chronicle-reset-position" class="menu_button" type="button"><i class="fa-solid fa-up-down-left-right"></i> 重置悬浮窗位置</button>
+        </div>
+        <p class="chronicle-hint chronicle-hint--small">
+            世界书可用实时宏：<code>{{chronicleNow}}</code>、<code>{{chronicleDate}}</code>、<code>{{chronicleTime}}</code>、<code>{{chronicleWeekday}}</code>、<code>{{chronicleDay}}</code>、<code>{{chronicleDayLabel}}</code>、<code>{{chronicleLunar}}</code>、<code>{{chronicleTodayFestival}}</code>、<code>{{chronicleNextFestival}}</code>。
+        </p>
+    </div>
+</div>

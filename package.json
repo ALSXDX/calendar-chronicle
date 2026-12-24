@@ -1,0 +1,10 @@
+{
+  "name": "sillytavern-calendar-chronicle",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "时序册：按活动合理推进时间、按日期/月份跳转的 SillyTavern 日历扩展与配套世界书",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.test.mjs"
+  }
+}
